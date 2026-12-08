@@ -1,5 +1,7 @@
 # FootballLive
 
+> **Site no ar:** [https://footballive.vercel.app](https://footballive.vercel.app)
+
 Placares ao vivo, resultados, classificação, artilharia e cartões do Brasileirão
 Séries A, B e C e das cinco grandes ligas europeias. Dados da API pública da ESPN
 — sem chave, sem cadastro.

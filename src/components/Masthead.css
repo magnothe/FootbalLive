@@ -4,26 +4,25 @@
 
 .mast-inner {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 20px;
     flex-wrap: wrap;
-    padding-top: 26px;
-    padding-bottom: 22px;
+    padding-top: 22px;
+    padding-bottom: 20px;
 }
 
-.wordmark {
-    font-family: 'Instrument Serif', Georgia, serif;
-    font-weight: 400;
-    font-size: 2rem;
-    letter-spacing: -0.01em;
-    line-height: 1;
+.wordmark-link {
+    display: inline-flex;
+    align-items: center;
 }
-/* o "Live" acompanha a cor do campeonato aberto */
-.wordmark em {
-    font-style: italic;
-    color: var(--accent);
-    transition: color 0.25s ease;
+
+.mast-heading {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
 }
 
 .mast-meta {
