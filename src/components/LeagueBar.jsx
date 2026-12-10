@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import { LEAGUE_GROUPS } from '../api/leagues.js';
 import { useLeagueData } from '../store/LeagueDataContext.jsx';
 import { pathFor } from '../routes.js';
+import { useHorizontalRail } from './useHorizontalRail.js';
 import './LeagueBar.css';
 
 /**
@@ -10,10 +11,11 @@ import './LeagueBar.css';
  */
 export default function LeagueBar() {
     const { activeTab, liveCountOf } = useLeagueData();
+    const rail = useHorizontalRail();
 
     return (
         <nav className="league-bar" aria-label="Selecionar campeonato">
-            <div className="shell league-bar-inner">
+            <div className="shell league-bar-inner" {...rail}>
                 {LEAGUE_GROUPS.map(group => (
                     <div className="league-group" key={group.name}>
                         <span className="league-group-name">{group.name}</span>
@@ -23,6 +25,7 @@ export default function LeagueBar() {
                                 <NavLink
                                     key={league.key}
                                     to={pathFor(league.key, activeTab)}
+                                    draggable={false}
                                     className={({ isActive }) => 'league-btn' + (isActive ? ' active' : '')}
                                     style={{ '--accent': league.accent }}
                                 >

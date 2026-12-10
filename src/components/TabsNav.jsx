@@ -2,11 +2,13 @@ import { NavLink } from 'react-router-dom';
 import { TABS } from '../routes.js';
 import { todayKey } from '../api/dates.js';
 import { useLeagueData } from '../store/LeagueDataContext.jsx';
+import { useHorizontalRail } from './useHorizontalRail.js';
 import '../styles/tabs.css';
 
 /** Abas de seção — cada uma navega para a tela correspondente. */
 export default function TabsNav() {
     const { activeLeague, state, games } = useLeagueData();
+    const rail = useHorizontalRail();
     const today = todayKey();
 
     // Sem a temporada carregada, os totais de Resultados/Próximos seriam
@@ -19,11 +21,12 @@ export default function TabsNav() {
     };
 
     return (
-        <nav className="tabs" aria-label="Seções">
+        <nav className="tabs" aria-label="Seções" {...rail}>
             {TABS.map(tab => (
                 <NavLink
                     key={tab.id}
                     to={`/${activeLeague}/${tab.path}`}
+                    draggable={false}
                     className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}
                 >
                     {tab.label}

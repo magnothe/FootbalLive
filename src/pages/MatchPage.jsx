@@ -8,6 +8,7 @@ import Crest from '../components/Crest.jsx';
 import Lineup from '../components/Lineup.jsx';
 import MatchTimelinePanel from '../components/MatchTimeline.jsx';
 import { ChevronIcon, ShirtIcon } from '../components/Icons.jsx';
+import { useHorizontalRail } from '../components/useHorizontalRail.js';
 import { pathFor } from '../routes.js';
 import '../styles/tabs.css';
 import './MatchPage.css';
@@ -22,6 +23,7 @@ export default function MatchPage() {
     const { leagueKey, gameId, panel = 'lances' } = useParams();
     const navigate = useNavigate();
     const { gamesOf, state, ensureSeason, lineups, loadLineup } = useLeagueData();
+    const subTabsRail = useHorizontalRail();
 
     const league = LEAGUE_BY_KEY[leagueKey];
     const game   = gamesOf(leagueKey).find(g => g.id === gameId);
@@ -112,11 +114,11 @@ export default function MatchPage() {
                 {game.note && <p className="match-hero-note">{game.note}</p>}
             </header>
 
-            <nav className="tabs sub-tabs" aria-label="Painéis da partida">
-                <NavLink to={`${base}/lances`} className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}>
+            <nav className="tabs sub-tabs" aria-label="Painéis da partida" {...subTabsRail}>
+                <NavLink to={`${base}/lances`} draggable={false} className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}>
                     Lances
                 </NavLink>
-                <NavLink to={`${base}/escalacao`} className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}>
+                <NavLink to={`${base}/escalacao`} draggable={false} className={({ isActive }) => 'tab' + (isActive ? ' active' : '')}>
                     <ShirtIcon /> Escalação
                 </NavLink>
             </nav>

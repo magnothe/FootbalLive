@@ -9,11 +9,19 @@
     display: flex;
     gap: 2px;
     overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: none;
+    touch-action: pan-x;
+    user-select: none;
+    -webkit-user-select: none;
     scrollbar-width: none;
     border-bottom: 1px solid var(--line-soft);
     margin-bottom: 30px;
 }
 .tabs::-webkit-scrollbar { display: none; }
+.tabs.is-dragging { cursor: grabbing; }
 
 .tab {
     position: relative;
@@ -25,14 +33,18 @@
     font-weight: 500;
     color: var(--text-3);
     white-space: nowrap;
+    flex-shrink: 0;
+    touch-action: pan-x;
+    -webkit-user-drag: none;
     transition: color 0.15s;
 }
+.tabs.is-dragging .tab { cursor: grabbing; }
 .tab:hover { color: var(--text-2); }
 .tab.active { color: var(--text); font-weight: 600; }
 .tab.active::after {
     content: '';
     position: absolute;
-    left: 14px; right: 14px; bottom: -1px;
+    left: 14px; right: 14px; bottom: 0;
     height: 2px;
     background: var(--text);
 }

@@ -8,23 +8,34 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line-soft);
+    touch-action: pan-x;
+    overscroll-behavior: contain;
 }
 .league-bar-inner {
     display: flex;
     align-items: center;
     gap: 18px;
     overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: none;
+    touch-action: pan-x;
+    user-select: none;
+    -webkit-user-select: none;
     scrollbar-width: none;
     padding-top: 10px;
     padding-bottom: 10px;
 }
 .league-bar-inner::-webkit-scrollbar { display: none; }
+.league-bar-inner.is-dragging { cursor: grabbing; }
 
 .league-group {
     display: flex;
     align-items: center;
     gap: 2px;
     flex-shrink: 0;
+    touch-action: pan-x;
 }
 .league-group + .league-group { border-left: 1px solid var(--line-soft); padding-left: 18px; }
 
@@ -49,15 +60,18 @@
     color: var(--text-2);
     white-space: nowrap;
     border-radius: 7px;
+    touch-action: pan-x;
+    -webkit-user-drag: none;
     transition: color 0.15s, background 0.15s;
 }
+.league-bar-inner.is-dragging .league-btn { cursor: grabbing; }
 .league-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
 .league-btn.active { color: var(--text); font-weight: 650; }
 /* cada botão traz o próprio --accent, então o traço sai na cor da liga */
 .league-btn.active::after {
     content: '';
     position: absolute;
-    left: 9px; right: 9px; bottom: -11px;
+    left: 9px; right: 9px; bottom: -10px;
     height: 2px;
     background: var(--accent);
 }
