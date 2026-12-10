@@ -114,6 +114,7 @@ const STAGE_PT = {
     'quarterfinals':           'Quartas',
     'semifinals':              'Semifinal',
     '3rd-place':               '3º lugar',
+    'finals':                  'Final',
     'final':                   'Final',
 };
 
@@ -171,9 +172,9 @@ function normalizeSide(competitor) {
     const record = (competitor.records || []).find(r => r.type === 'total' || r.name === 'overall');
     return {
         id:     String(t.id || ''),
-        name:   t.displayName || t.name || 'A definir',
-        short:  t.shortDisplayName || t.name || '',
-        abbr:   t.abbreviation || '',
+        name:   String(t.displayName || t.name || 'A definir').trim(),
+        short:  String(t.shortDisplayName || t.name || '').trim(),
+        abbr:   String(t.abbreviation || '').trim(),
         crest:  t.logo || (t.id ? `https://a.espncdn.com/i/teamlogos/soccer/500/${t.id}.png` : CREST_FALLBACK),
         score:  competitor.score != null && competitor.score !== '' ? Number(competitor.score) : null,
         pens:   competitor.shootoutScore != null ? Number(competitor.shootoutScore) : null,
@@ -192,12 +193,17 @@ function normalizeEvent(ev, leagueKey) {
     const status = (ev.status && ev.status.type) || {};
     const date   = new Date(ev.date);
     const venue  = comp.venue || {};
+    const stage  = (ev.season && ev.season.slug) || '';
+    const rawHeadline = (comp.notes && comp.notes[0] && comp.notes[0].headline) || '';
+    const leg    = /\b1st\s+leg\b/i.test(rawHeadline) ? 1 : /\b2nd\s+leg\b/i.test(rawHeadline) ? 2 : 0;
     const note   = formatMatchNote(ev, comp);
     const ref    = (comp.officials || []).find(o => !o.order || o.order === 1);
 
     return {
         id:       String(ev.id),
         league:   leagueKey,
+        stage,
+        leg,
         date,
         dateKey:  brDateKey(date),
         time:     brTime(date),

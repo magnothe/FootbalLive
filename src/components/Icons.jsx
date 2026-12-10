@@ -65,3 +65,22 @@ export function ArrowInIcon() {
         </svg>
     );
 }
+
+export function TrophyIcon() {
+    return (
+        <svg className="ico" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 2.5h6v3.2a3 3 0 0 1-6 0V2.5z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M5 3.8H3.2a1.4 1.4 0 0 0 0 2.8H5.2M11 3.8h1.8a1.4 1.4 0 0 1 0 2.8h-2" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M8 8.8v3M5.5 13.5h5M6.3 11.8h3.4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+export function BracketIcon() {
+    return (
+        <svg className="ico" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 3.5h3.5v3.5h4M2.5 12.5h3.5V9h4M10 7v2m0-1h3.5" fill="none" stroke="currentColor"
+                  strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}

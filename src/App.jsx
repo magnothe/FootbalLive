@@ -8,6 +8,7 @@ import TodayPage from './pages/TodayPage.jsx';
 import PastPage from './pages/PastPage.jsx';
 import UpcomingPage from './pages/UpcomingPage.jsx';
 import StandingsPage from './pages/StandingsPage.jsx';
+import KnockoutPage from './pages/KnockoutPage.jsx';
 import ScorersPage from './pages/ScorersPage.jsx';
 import CardsPage from './pages/CardsPage.jsx';
 import MatchPage from './pages/MatchPage.jsx';
@@ -40,6 +41,7 @@ export default function App() {
                         <Route path="resultados"    element={<PastPage />} />
                         <Route path="proximos"      element={<UpcomingPage />} />
                         <Route path="classificacao" element={<StandingsPage />} />
+                        <Route path="mata-mata"     element={<KnockoutPage />} />
                         <Route path="artilharia"    element={<ScorersPage />} />
                         <Route path="cartoes"       element={<CardsPage />} />
                     </Route>

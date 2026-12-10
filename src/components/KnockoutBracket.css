@@ -1,0 +1,427 @@
+/* ──────────────────────────────────────────────
+   KnockoutBracket.css — Mapa de chaveamento do mata-mata
+
+   Geometria da árvore:
+     Cada coluna tem a mesma altura total (`maxTies * 138px`) e cada `.bk-slot`
+     usa `flex: 1` com `align-items: center`. Assim:
+       • Oitavas (8) têm centros em (i + 0.5) / 8
+       • Quartas (4) têm centros em (j + 0.5) / 4 — ponto médio exato do par
+       • Semifinais (2) em (k + 0.5) / 2
+       • Final (1) em 0.5
+     As linhas de conexão usam `::before` (entrada) e `::after` (saída), sem JS.
+   ────────────────────────────────────────────── */
+
+.bk-wrap {
+    --col-w: 256px;
+    --col-gap: 36px;
+    --stub: 18px;
+    animation: reveal 0.2s ease;
+}
+
+/* ── Barra de ferramentas e navegação rápida ── */
+
+.bk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.bk-switch {
+    display: inline-flex;
+    padding: 3px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 9px;
+    gap: 2px;
+}
+.bk-switch-btn {
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--text-3);
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+}
+.bk-switch-btn:hover { color: var(--text-2); }
+.bk-switch-btn.active {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.bk-jump {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    overscroll-behavior-y: none;
+    user-select: none;
+    -webkit-user-select: none;
+    scrollbar-width: none;
+}
+.bk-jump::-webkit-scrollbar { display: none; }
+
+.bk-jump-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    touch-action: pan-x;
+    transition: border-color 0.15s, color 0.15s;
+}
+.bk-jump-btn:hover { border-color: var(--line); color: var(--text); }
+.bk-jump-btn.active {
+    border-color: var(--accent);
+    color: var(--text);
+}
+.bk-jump-count {
+    font-size: 0.64rem;
+    color: var(--text-3);
+}
+
+/* ── Avisos e faixa de campeão ── */
+
+.bk-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 15px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius);
+    font-size: 0.76rem;
+    color: var(--text-2);
+}
+.bk-banner-tag {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.bk-champion {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    margin-bottom: 22px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+}
+.bk-champ-icon {
+    display: inline-flex;
+    color: var(--accent);
+}
+.bk-champ-icon .ico { width: 18px; height: 18px; }
+.bk-champ-crest { width: 30px; height: 30px; object-fit: contain; }
+.bk-champ-info { display: flex; flex-direction: column; gap: 1px; }
+.bk-champ-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+.bk-champ-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+}
+
+/* ── Árvore horizontal ── */
+
+.bk-scroller {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 14px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-2) transparent;
+}
+
+.bk-tree {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--col-gap);
+    min-width: 100%;
+}
+
+.bk-col {
+    width: var(--col-w);
+    flex-shrink: 0;
+}
+
+.bk-col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 4px 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line-soft);
+}
+.bk-col-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+.bk-col.mode-final .bk-col-title { color: var(--accent); }
+.bk-col-count {
+    font-size: 0.64rem;
+    color: var(--text-3);
+}
+
+.bk-col-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.bk-slot {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+/* ── Conectores da chave ── */
+
+/* Traço de entrada à esquerda */
+.bk-col.has-in .bk-slot::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--stub));
+    top: 50%;
+    width: var(--stub);
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+}
+
+/* Saída 1-para-1 (Playoffs → Oitavas) */
+.bk-col.mode-feed-1to1 .bk-slot::after {
+    content: '';
+    position: absolute;
+    right: calc(-1 * var(--stub));
+    top: 50%;
+    width: var(--stub);
+    height: 1px;
+    background: var(--line);
+    pointer-events: none;
+}
+
+/* Forquilha 2-para-1 (Oitavas → Quartas → Semifinais → Final) */
+.bk-col.mode-binary .bk-slot.is-even::after {
+    content: '';
+    position: absolute;
+    right: calc(-1 * var(--stub));
+    top: 50%;
+    bottom: 0;
+    width: var(--stub);
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-top-right-radius: 5px;
+    pointer-events: none;
+}
+.bk-col.mode-binary .bk-slot.is-odd::after {
+    content: '';
+    position: absolute;
+    right: calc(-1 * var(--stub));
+    top: 0;
+    bottom: 50%;
+    width: var(--stub);
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    border-bottom-right-radius: 5px;
+    pointer-events: none;
+}
+
+/* ── Cartão de confronto ── */
+
+.bk-card {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.16s, background 0.16s;
+}
+.bk-card:hover { border-color: var(--line); }
+.bk-card.is-final { border-color: rgba(255, 255, 255, 0.16); }
+.bk-card.is-live  { border-color: rgba(229, 72, 77, 0.36); }
+.bk-card.is-placeholder {
+    background: rgba(18, 18, 20, 0.65);
+    border-style: dashed;
+}
+
+.bk-card-main {
+    display: block;
+    padding: 9px 12px 10px;
+}
+
+.bk-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+.bk-final-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--accent);
+}
+.bk-final-tag .ico { width: 12px; height: 12px; }
+
+.bk-cols-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-3);
+}
+.bk-cols-head span {
+    width: 20px;
+    text-align: center;
+}
+
+.bk-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bk-team {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 22px;
+}
+
+.bk-seed {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--text-3);
+    min-width: 20px;
+}
+
+.bk-crest {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bk-name {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bk-team.is-won  .bk-name { color: var(--text); font-weight: 650; }
+.bk-team.is-lost .bk-name { color: var(--text-3); }
+.bk-team.is-lost .bk-crest { opacity: 0.5; }
+.bk-team.is-tbd  .bk-name { color: var(--text-3); font-style: italic; font-weight: 400; }
+.bk-team.is-tbd  .bk-crest { opacity: 0.45; }
+
+.bk-scores {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-shrink: 0;
+}
+.bk-leg {
+    width: 20px;
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--text-3);
+}
+.bk-tot {
+    min-width: 20px;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+}
+.bk-team.is-won  .bk-tot { color: var(--accent); }
+.bk-team.is-lost .bk-tot { color: var(--text-3); font-weight: 500; }
+.bk-team.is-tbd  .bk-tot { color: var(--text-3); font-weight: 400; }
+
+.bk-pens {
+    font-size: 0.68rem;
+    color: var(--text-3);
+}
+.bk-team.is-won .bk-pens { color: var(--accent); font-weight: 600; }
+
+/* Rodapé do confronto: links diretos para Ida e Volta */
+.bk-card-foot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 12px 6px;
+    border-top: 1px solid var(--line-soft);
+    background: rgba(255, 255, 255, 0.012);
+}
+.bk-leg-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    color: var(--text-3);
+    transition: color 0.15s;
+}
+.bk-leg-link:hover { color: var(--text); }
+.bk-leg-link .chev { width: 11px; height: 11px; transform: rotate(-90deg); }
+
+/* ── Fases preliminares ── */
+
+.bk-prelims {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+.bk-prelim-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 720px) {
+    .bk-wrap {
+        --col-w: 242px;
+        --col-gap: 28px;
+        --stub: 14px;
+    }
+}

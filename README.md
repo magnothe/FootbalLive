@@ -32,6 +32,7 @@ uma delas:
 | `/:liga/resultados` | partidas já disputadas |
 | `/:liga/proximos` | próximas partidas |
 | `/:liga/classificacao` | tabela, com as zonas pintadas |
+| `/:liga/mata-mata` | mapa de chaveamento do mata-mata (nas copas) |
 | `/:liga/artilharia` | artilheiros |
 | `/:liga/cartoes` | cartões |
 | `/:liga/partida/:id/lances` | linha do tempo e ficha da partida |

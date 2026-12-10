@@ -2,6 +2,54 @@
    StandingsTable.css — Classificação e legenda das zonas
    ────────────────────────────────────────────── */
 
+.ko-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    max-width: 780px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius);
+    transition: border-color 0.15s, background 0.15s;
+}
+.ko-cta:hover {
+    border-color: var(--line);
+    border-left-color: var(--accent);
+    background: var(--surface-2);
+}
+.ko-cta-icon {
+    display: inline-flex;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+.ko-cta-icon .ico { width: 17px; height: 17px; }
+.ko-cta-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1;
+    min-width: 0;
+}
+.ko-cta-text strong {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.ko-cta-text span {
+    font-size: 0.72rem;
+    color: var(--text-3);
+}
+.ko-cta .chev {
+    width: 15px;
+    height: 15px;
+    color: var(--text-3);
+    transform: rotate(-90deg);
+    flex-shrink: 0;
+}
+
 .standings-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));

@@ -57,7 +57,7 @@ export const LEAGUES = [
     {
         key: 'lib', slug: 'conmebol.libertadores', group: 'Copas',
         label: 'CONMEBOL Libertadores', short: 'Libertadores',
-        accent: '#d4a843', season: 'year',
+        accent: '#d4a843', season: 'year', knockout: 'conmebol-lib',
         zones: [
             { from: 1, to: 2, cls: 'zone-champions', label: 'Oitavas de final'          },
             { from: 3, to: 3, cls: 'zone-secondary', label: 'Playoffs da Sul-Americana' },
@@ -70,7 +70,7 @@ export const LEAGUES = [
     {
         key: 'sula', slug: 'conmebol.sudamericana', group: 'Copas',
         label: 'CONMEBOL Sul-Americana', short: 'Sul-Americana',
-        accent: '#0ea5e9', season: 'year',
+        accent: '#0ea5e9', season: 'year', knockout: 'conmebol-sula',
         zones: [
             { from: 1, to: 1, cls: 'zone-champions', label: 'Oitavas de final'     },
             { from: 2, to: 2, cls: 'zone-secondary', label: 'Playoffs das oitavas' },
@@ -83,7 +83,7 @@ export const LEAGUES = [
     {
         key: 'ucl', slug: 'uefa.champions', group: 'Copas',
         label: 'UEFA Champions League', short: 'Champions',
-        accent: '#6366f1', season: 'cross',
+        accent: '#6366f1', season: 'cross', knockout: 'uefa',
         zones: [
             { from: 1, to: 8,  cls: 'zone-champions', label: 'Oitavas de final'      },
             { from: 9, to: 24, cls: 'zone-secondary', label: 'Playoffs do mata-mata' },
@@ -92,7 +92,7 @@ export const LEAGUES = [
     {
         key: 'uel', slug: 'uefa.europa', group: 'Copas',
         label: 'UEFA Europa League', short: 'Europa League',
-        accent: '#f97316', season: 'cross',
+        accent: '#f97316', season: 'cross', knockout: 'uefa',
         zones: [
             { from: 1, to: 8,  cls: 'zone-champions', label: 'Oitavas de final'      },
             { from: 9, to: 24, cls: 'zone-secondary', label: 'Playoffs do mata-mata' },

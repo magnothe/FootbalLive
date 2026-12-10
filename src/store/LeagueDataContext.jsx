@@ -225,6 +225,7 @@ export function LeagueDataProvider({ children }) {
         liveCountOf: key => gamesOf(key).filter(g => g.live).length,
         syncLabel,
         ensureSeason,
+        ensureStandings,
         lineups,
         loadLineup,
         notifications,

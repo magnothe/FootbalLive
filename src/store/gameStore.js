@@ -9,7 +9,7 @@ import { LEAGUES } from '../api/leagues.js';
 import { computeCardLeaders, computeTopScorers } from '../api/stats.js';
 
 /** Telas que dependem da temporada inteira. */
-export const NEEDS_SEASON = new Set(['past', 'upcoming', 'scorers', 'cards']);
+export const NEEDS_SEASON = new Set(['past', 'upcoming', 'knockout', 'scorers', 'cards']);
 
 export const store = Object.fromEntries(LEAGUES.map(l => [l.key, {
     games:   new Map(),   // id -> jogo normalizado
