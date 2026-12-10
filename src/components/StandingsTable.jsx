@@ -55,7 +55,11 @@ export default function StandingsTable({ tables, league }) {
                 {tables.map((table, i) => (
                     <div className="panel" key={table.name || i}>
                         <h3 className="panel-head">
-                            {isGroup && table.name ? table.name : league.label}
+                            {isGroup && table.name
+                                ? table.name
+                                : table.name === 'Fase de liga'
+                                    ? `${league.label} — ${table.name}`
+                                    : league.label}
                         </h3>
                         <div className="scroll-x">
                             <table className="table standings-table">

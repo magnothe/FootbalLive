@@ -3,7 +3,8 @@
 > **Site no ar:** [https://footballive.vercel.app](https://footballive.vercel.app)
 
 Placares ao vivo, resultados, classificação, artilharia e cartões do Brasileirão
-Séries A, B e C e das cinco grandes ligas europeias. Dados da API pública da ESPN
+Séries A, B e C, Libertadores, Sul-Americana, Champions League, Europa League e
+das cinco grandes ligas europeias. Dados da API pública da ESPN
 — sem chave, sem cadastro.
 
 Esta é a versão em **React**: o mesmo site que antes era HTML, CSS e JavaScript
@@ -37,7 +38,7 @@ uma delas:
 | `/:liga/partida/:id/escalacao` | escalação das duas equipes |
 
 `:liga` é uma das chaves de `src/api/leagues.js`: `bra1`, `bra2`, `bra3`,
-`eng1`, `esp1`, `ita1`, `ger1`, `fra1`.
+`lib`, `sula`, `ucl`, `uel`, `eng1`, `esp1`, `ita1`, `ger1`, `fra1`.
 
 ## Organização
 

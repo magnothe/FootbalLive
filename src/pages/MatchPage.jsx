@@ -52,6 +52,10 @@ export default function MatchPage() {
     }
 
     const decided = game.state === 'post';
+    const tiedPens = decided && game.home.score === game.away.score
+        && game.home.pens != null && game.away.pens != null;
+    const homeLost = decided && (game.home.score < game.away.score || (tiedPens && game.home.pens < game.away.pens));
+    const awayLost = decided && (game.away.score < game.home.score || (tiedPens && game.away.pens < game.home.pens));
     const base    = `/${leagueKey}/partida/${game.id}`;
 
     return (
@@ -84,11 +88,11 @@ export default function MatchPage() {
                             ? <span className="hero-vs">×</span>
                             : (
                                 <>
-                                    <span className={decided && game.home.score < game.away.score ? 'dim' : ''}>
+                                    <span className={homeLost ? 'dim' : ''}>
                                         {game.home.score ?? 0}
                                     </span>
                                     <span className="hero-dash">–</span>
-                                    <span className={decided && game.away.score < game.home.score ? 'dim' : ''}>
+                                    <span className={awayLost ? 'dim' : ''}>
                                         {game.away.score ?? 0}
                                     </span>
                                 </>

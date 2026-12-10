@@ -95,6 +95,74 @@ function normalizeSubs(competition) {
 }
 
 /* ──────────────────────────────
+   Fases e notas de mata-mata (copas)
+────────────────────────────── */
+
+const STAGE_PT = {
+    'first-stage':             '1ª fase',
+    'second-stage':            '2ª fase',
+    'third-stage':             '3ª fase',
+    '1st-qualifying-round':    '1ª pré-eliminatória',
+    '2nd-qualifying-round':    '2ª pré-eliminatória',
+    '3rd-qualifying-round':    '3ª pré-eliminatória',
+    'playoff-round':           'Playoffs',
+    'group-stage':             'Fase de grupos',
+    'league-phase':            'Fase de liga',
+    'knockout-round-playoffs': 'Playoffs',
+    'round-of-32':             '16-avos',
+    'round-of-16':             'Oitavas',
+    'quarterfinals':           'Quartas',
+    'semifinals':              'Semifinal',
+    '3rd-place':               '3º lugar',
+    'final':                   'Final',
+};
+
+function translateNoteSegment(seg) {
+    const s = seg.trim();
+    if (!s) return '';
+    if (/^1st\s+leg$/i.test(s)) return 'Ida';
+    if (/^2nd\s+leg$/i.test(s)) return 'Volta';
+    if (/^tied\s+on\s+aggregate$/i.test(s)) return 'Empate no agregado';
+    if (/^after\s+extra\s+time$/i.test(s)) return 'Prorrogação';
+
+    let m = s.match(/^(.+?)\s+(?:advances?|wins?)\s+(\d+)\s*-\s*(\d+)\s+on\s+penalties$/i);
+    if (m) return `${m[1]} avança nos pênaltis (${m[2]}–${m[3]})`;
+
+    m = s.match(/^(.+?)\s+(?:advances?|wins?)\s+(\d+)\s*-\s*(\d+)\s+on\s+aggregate$/i);
+    if (m) return `${m[1]} avança no agregado (${m[2]}–${m[3]})`;
+
+    m = s.match(/^(.+?)\s+(?:advances?|wins?)\s+on\s+away\s+goals$/i);
+    if (m) return `${m[1]} avança pelo gol fora`;
+
+    return translateTableName(s);
+}
+
+function formatMatchNote(ev, comp) {
+    const stageSlug = (ev.season && ev.season.slug) || '';
+    const stage = STAGE_PT[stageSlug] || '';
+    const rawHeadline = (comp.notes && comp.notes[0] && comp.notes[0].headline) || '';
+
+    const parts = rawHeadline
+        ? rawHeadline.split(/\s+-\s+/).map(translateNoteSegment).filter(Boolean)
+        : [];
+
+    if (stage && (!parts.length || parts[0].toLowerCase() !== stage.toLowerCase())) {
+        parts.unshift(stage);
+    }
+    return parts.join(' · ');
+}
+
+function translateTableName(name) {
+    const s = String(name || '').trim();
+    if (!s) return '';
+    const g = s.match(/^Group\s+([A-Z0-9]+)$/i);
+    if (g) return `Grupo ${g[1].toUpperCase()}`;
+    if (/^League\s+Phase$/i.test(s)) return 'Fase de liga';
+    if (/^Group\s+Stage$/i.test(s))  return 'Fase de grupos';
+    return s;
+}
+
+/* ──────────────────────────────
    Normalização das partidas
 ────────────────────────────── */
 
@@ -124,7 +192,7 @@ function normalizeEvent(ev, leagueKey) {
     const status = (ev.status && ev.status.type) || {};
     const date   = new Date(ev.date);
     const venue  = comp.venue || {};
-    const note   = (comp.notes && comp.notes[0] && comp.notes[0].headline) || '';
+    const note   = formatMatchNote(ev, comp);
     const ref    = (comp.officials || []).find(o => !o.order || o.order === 1);
 
     return {
@@ -444,7 +512,7 @@ function normalizeEntry(entry) {
 
 /** Achata a árvore da ESPN em uma lista de tabelas: [{ name, teams[] }]. */
 function flattenStandings(node, out, inheritedName) {
-    const name = node.name || inheritedName || '';
+    const name = translateTableName(node.name || inheritedName || '');
     if (node.standings && node.standings.entries && node.standings.entries.length) {
         const teams = node.standings.entries
             .map(normalizeEntry)

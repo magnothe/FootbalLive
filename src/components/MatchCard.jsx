@@ -39,10 +39,13 @@ function GoalLine({ game, teamId }) {
 
 function TeamRow({ game, side, other }) {
     const decided = game.state === 'post' && side.score != null && other.score != null;
+    const tiedWithPens = decided && side.score === other.score && side.pens != null && other.pens != null;
+    const won  = decided && (side.score > other.score || (tiedWithPens && side.pens > other.pens));
+    const lost = decided && (side.score < other.score || (tiedWithPens && side.pens < other.pens));
     const cls = [
         't-row',
-        decided && side.score > other.score ? 'won'  : '',
-        decided && side.score < other.score ? 'lost' : '',
+        won  ? 'won'  : '',
+        lost ? 'lost' : '',
     ].filter(Boolean).join(' ');
 
     return (

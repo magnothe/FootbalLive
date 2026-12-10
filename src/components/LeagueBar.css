@@ -12,7 +12,7 @@
 .league-bar-inner {
     display: flex;
     align-items: center;
-    gap: 26px;
+    gap: 18px;
     overflow-x: auto;
     scrollbar-width: none;
     padding-top: 10px;
@@ -23,18 +23,18 @@
 .league-group {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     flex-shrink: 0;
 }
-.league-group + .league-group { border-left: 1px solid var(--line-soft); padding-left: 26px; }
+.league-group + .league-group { border-left: 1px solid var(--line-soft); padding-left: 18px; }
 
 .league-group-name {
     font-size: 0.6rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--text-3);
-    margin-right: 8px;
+    margin-right: 6px;
     white-space: nowrap;
 }
 
@@ -42,9 +42,9 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 7px 11px;
-    font-size: 0.82rem;
+    gap: 6px;
+    padding: 7px 9px;
+    font-size: 0.8rem;
     font-weight: 500;
     color: var(--text-2);
     white-space: nowrap;
@@ -57,7 +57,7 @@
 .league-btn.active::after {
     content: '';
     position: absolute;
-    left: 11px; right: 11px; bottom: -11px;
+    left: 9px; right: 9px; bottom: -11px;
     height: 2px;
     background: var(--accent);
 }
